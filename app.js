@@ -163,7 +163,8 @@ async function init(){
     p.link=localURL(p.link);
     for(const item of p.caseStudy?.sources||[])if(item.url)item.url=localURL(item.url);
   }
-  fun=['five-more-minutes','story-without-you','mosquito'].map(id=>all.find(p=>p.id===id)).filter(Boolean);
+  const arcade=content.arcade??['five-more-minutes','story-without-you','mosquito'];
+  fun=arcade.map(id=>all.find(p=>p.id===id)).filter(Boolean);
   coding=all.filter(p=>p.id!==creator&&!fun.includes(p));
   const focus=new URLSearchParams(location.search).get('focus');
   if(coding.some(p=>p.id===focus))state.lastProject=focus;

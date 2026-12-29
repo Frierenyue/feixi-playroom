@@ -993,10 +993,53 @@
         }
       ],
       "demoLabel": "现场体验"
+    },
+    {
+      "id": "dongchuan-800",
+      "title": "东川路八百号",
+      "subtitle": "明早交片，存储卡里却已经有了明天凌晨的录像。",
+      "kind": "校园微恐解谜游戏",
+      "summary": "你和室友小蕙留校赶期末纪录片。她剪片，你扛着 B 机去补拍夜景。今晚还没过完，卡里却多了一段明天凌晨 4 点 16 分拍的宿舍录像。沿途记下红签上的数字，按拍摄顺序解开存储卡。",
+      "icon": "camera",
+      "link": "https://frierenyue.github.io/dongchuan-800/",
+      "coverUrl": "./assets/wide/dongchuan-800-miaomen.webp",
+      "wideCoverUrl": "./assets/wide/dongchuan-800-miaomen.webp",
+      "caseStudy": {
+        "status": "已开放网页试玩",
+        "role": "剧情、关卡与交互设计，网页游戏开发",
+        "overview": "从思源湖出发，跟着龙舟队夜渡，穿过图书馆、夜班电梯、上院走廊和庙门，回到 416 寝室。七场夜戏，线索藏在取景器、拍摄守则和室友留的场记里。",
+        "problem": "玩家在湖边看见倒影，在走廊看见一把伞。怎样让他们自己发现画面哪里不对，还愿意再看一遍？",
+        "solution": "把判断交给拿摄影机的人。湖边的镜头要决定删还是留，龙舟下有黑影时要停桨，到了走廊还得判断该直走还是回头。漏掉红签，可以回到机内回放里放大画面补记。",
+        "results": "七场主线均可在浏览器中体验，也能单独练习。支持键鼠和触屏操作，可关闭声音与轻突脸。",
+        "next": "继续观察玩家在龙舟和走廊关卡第一次失误的时机，检查画面给出的提示是否留足了反应时间。",
+        "implementation": [
+          {
+            "title": "倒着写最后一条素材",
+            "detail": "先给出 416 寝室那段时间不对的录像，再沿着两名室友的补拍清单安排七个场景。"
+          },
+          {
+            "title": "让每场戏有自己的拍摄守则",
+            "detail": "用 WebGL 2 绘制校园夜景，把观察、划桨、折返和隔帘递物分别放到不同场景里。"
+          },
+          {
+            "title": "让回放也能解谜",
+            "detail": "在实景里藏入红签。回看片段时可以点选、放大、抄下数字，最后按场序解锁存储卡。"
+          }
+        ],
+        "sources": [
+          {
+            "label": "打开《东川路八百号》",
+            "url": "https://frierenyue.github.io/dongchuan-800/"
+          }
+        ]
+      },
+      "images": [],
+      "demoLabel": "现场体验",
+      "notice": "含轻微惊吓和血迹。开机前可关闭声音和轻突脸。"
     }
   ],
-  "revision": 21,
-  "updatedAt": "2026-12-29T11:41:02.394Z",
+  "revision": 22,
+  "updatedAt": "2026-12-29T12:13:35.523Z",
   "profile": {
     "settings": {
       "name": "Frieren",
@@ -1062,5 +1105,11 @@
         "panel": 2
       }
     ]
-  }
+  },
+  "arcade": [
+    "five-more-minutes",
+    "story-without-you",
+    "mosquito",
+    "dongchuan-800"
+  ]
 }

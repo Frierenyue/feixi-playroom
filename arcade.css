@@ -1,4 +1,4 @@
-/* Keep the three cartridges on one row when space permits. */
+/* Four cartridges on a wide screen, two per row on small screens. */
 .game-shelf{min-height:560px;height:100svh;color:#fff;position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(25px,5svh,62px);padding-top:50px;background:radial-gradient(ellipse at 50% 94%,#6951ad 0%,#342a70 34%,#19173f 64%,#101028 100%);user-select:none;-webkit-user-select:none}
 .game-shelf:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-2;background-image:radial-gradient(circle at 25% 42%,#ecf2ff99 0 1px,transparent 1.8px),radial-gradient(circle at 73% 80%,#a4f8fa8c 0 1.25px,transparent 1.8px),radial-gradient(circle at 45% 56%,#fff9 0 .9px,transparent 1.3px);background-size:187px 169px,247px 221px,137px 127px;mask-image:linear-gradient(transparent 5%,black 36%,#000c 72%,transparent)}
 .pixel-horizon{width:180%;position:absolute;bottom:-1px;height:24%;z-index:-1;perspective:160px;overflow:hidden;mask-image:linear-gradient(transparent,#000e 40%,#000)}
@@ -7,10 +7,11 @@
 .game-heading h1{font:clamp(46px,8.5svh,82px)/1 var(--pixel);margin:0 0 15px;color:#fffce0;letter-spacing:.072em;text-indent:.072em;text-shadow:0 3px #fa746b,0 6px #a1439c,0 10px 20px #140e3e8f}
 .game-heading>span{display:flex;align-items:center;justify-content:center;gap:12px;font:700 13px var(--type-display);letter-spacing:.25em;color:#ece6ff}
 .game-heading i{width:5px;height:5px;background:#91fff0;box-shadow:0 0 9px #7cf7e0}
-.game-pair{display:flex;align-items:center;justify-content:center;gap:min(4vw,64px);perspective:1250px;position:relative;z-index:1}
-.game-cart{--case:#a092ff;--rim:#4b3b98;--dark:#231d61;--light:#e1daff;--angle:-4deg;--across:10deg;display:block;background:none;position:relative;width:min(26vw,max(165px,37svh),380px);aspect-ratio:.915;padding:0;outline:0;container-type:inline-size}
-.game-cart:nth-child(2){--case:#64d7d1;--rim:#1c8886;--dark:#144048;--light:#bcfff6;--angle:0deg;--across:0deg}
-.game-cart:nth-child(3){--case:#ffca8f;--rim:#c57c52;--dark:#553128;--light:#fff4c6;--angle:4deg;--across:-10deg}
+.game-pair{display:flex;align-items:center;justify-content:center;gap:min(2.7vw,48px);perspective:1250px;position:relative;z-index:1}
+.game-cart{--case:#a092ff;--rim:#4b3b98;--dark:#231d61;--light:#e1daff;--angle:-4deg;--across:10deg;display:block;background:none;position:relative;width:min(21vw,max(165px,37svh),380px);aspect-ratio:.915;padding:0;outline:0;container-type:inline-size}
+.game-cart:nth-child(2){--case:#64d7d1;--rim:#1c8886;--dark:#144048;--light:#bcfff6;--angle:-1.4deg;--across:3deg}
+.game-cart:nth-child(3){--case:#ffca8f;--rim:#c57c52;--dark:#553128;--light:#fff4c6;--angle:1.4deg;--across:-3deg}
+.game-cart:nth-child(4),.game-cart[data-order="3"]{--case:#ff94ad;--rim:#b44874;--dark:#561e43;--light:#ffe3ed;--angle:4deg;--across:-10deg}
 .cart-body{display:flex;position:absolute;inset:0;flex-direction:column;align-items:center;background:linear-gradient(150deg,var(--light),var(--case) 30%,var(--case) 86%,var(--rim));border-radius:4.7cqw 4.7cqw 3cqw 3cqw;border:1.15cqw solid var(--dark);box-shadow:inset 0 1cqw 0 #fff8,inset 1.5cqw 0 0 #ffffff38,inset -2cqw 0 0 #100b3c33,0 2cqw 0 var(--rim),0 3cqw 0 var(--dark),0 6cqw 10cqw #06032999;transform:perspective(1100px) rotateZ(var(--angle)) rotateY(var(--across));transition:transform .38s cubic-bezier(.18,.95,.28,1.27),filter .38s}
 .cart-top{height:13.5%;width:85%;display:flex;justify-content:space-between;align-items:center;font:900 3.65cqw var(--type-display);letter-spacing:.12em;color:var(--dark)}
 .cart-top i{display:block;width:28%;height:26%;background:repeating-linear-gradient(90deg,var(--rim) 0 1cqw,transparent 1cqw 2.3cqw)}
@@ -31,12 +32,13 @@
 .cabinet-entry{position:absolute;z-index:8;top:50%;left:50%;width:330px;height:432px;margin:-216px -165px;filter:drop-shadow(0 0 40px #716aff75);pointer-events:none}
 body[data-scene=fun] .topbar .works-button{background:#16122840;border-color:#d5d4ff77;color:white;font:500 12px var(--type-ui)}
 body[data-scene=fun] .topbar .works-button:hover{background:#fcfa97;color:#101028}
-@media(max-width:650px){
- .game-pair{display:grid;grid-template-columns:repeat(2,auto);gap:clamp(16px,2.6svh,24px) 3.5vw}
- .game-cart{width:min(44vw,max(128px,25svh))}
+@media(max-width:650px),(max-width:960px) and (min-height:650px){
+ .game-pair{display:grid;grid-template-columns:repeat(2,auto);gap:clamp(20px,3.5svh,42px) min(4vw,36px)}
+ .game-cart{width:min(43vw,max(128px,26svh),310px)}
+ .game-pair .game-cart:nth-child(odd){--angle:-2.5deg;--across:4deg}
+ .game-pair .game-cart:nth-child(even){--angle:2.5deg;--across:-4deg}
  .cart-caption small{font-size:5.45cqw}
- .game-cart:nth-child(3){width:min(47vw,max(138px,26svh))}
- .game-cart:nth-child(3){grid-column:1/-1;justify-self:center;--angle:2deg;--across:0deg}
+ .game-cart:nth-child(3):last-child{grid-column:1/-1;justify-self:center}
  .game-heading h1{font-size:clamp(39px,10vw,50px)}
  .game-shelf{padding-top:36px;gap:3.5svh}
  .game-heading>span{font-size:11px}
