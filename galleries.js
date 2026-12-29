@@ -175,7 +175,7 @@ export function openPosters(root,items,state,play,restoring=false){
   return ()=>{cancelAnimationFrame(raf);ro.disconnect();release()};
 }
 
-export const cameraSrc='./assets/instant-camera-crystal.webp';
+export const cameraSrc='./assets/instant-camera-xp.webp';
 
 export function openFilms(root,from,play,films){
   const samples=()=>films.frames.map(({title,chapter,panel})=>({title,panel,src:'./demos/story-without-you-demo/art/'+chapter+'-world.png'}));

@@ -3,7 +3,7 @@ import {handLabel} from './hand-label.js?v=notes-b3';
 import {openArcade} from './arcade.js?v=textstudio1';
 import {play,guestbook,mountDetail} from './details.js?v=textstudio1';
 import {configureArchive,archiveCover,openArchive} from './archive.js?v=textstudio1';
-import {openPosters,openFilms,cameraSrc} from './galleries.js?v=textstudio1';
+import {openPosters,openFilms,cameraSrc} from './galleries.js?v=xp-print1';
 
 const main=document.querySelector('#main');
 const menu=document.querySelector('.works-button');
