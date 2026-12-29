@@ -20,8 +20,8 @@ function portals(){
     ['about','个人信息',archiveCover()],
     ['vibe','Vibe Coding',`<div class="code-file">
       <div class="code-base"></div>
-      <div class="sample-paper paper-a"><img src="./assets/press/industrial-quote.jpg" alt=""></div>
-      <div class="sample-paper paper-b"><img src="./assets/press/proofeed.jpg" alt=""></div>
+      ${coding.slice(0,2).reverse().map((p,i)=>`
+        <div class="sample-paper paper-${i?'b':'a'}"><img src="${p.coverUrl||'./assets/'+p.id+'.webp'}" alt=""></div>`).join('')}
       <div class="code-face"><small>HKC &nbsp; / &nbsp; 02</small><b>VIBE<br>CODING</b><i>✳</i>
       <span class="code-bar"></span></div>
       <svg class="cursor-art" viewBox="0 0 26 32" aria-hidden="true"><path fill="#161519" d="M2 1h3v3h3v3h3v3h3v3h3v3h3v3h3v3h-9v3h2v3h2v3h-6v-3h-2v-3H8v-3H6v2H4v2H2Z"/><path fill="#fff" d="M4 5h1v2h3v3h3v3h3v3h3v3h-6v3H9v-3H7v1H6v1H4Z"/></svg>
@@ -144,7 +144,7 @@ function route(){
 }
 
 async function init(){
-  const response=await fetch('./portfolio.json',{cache:'no-store'});
+  const response=await fetch('./portfolio.json?v=vibe-covers-1',{cache:'no-store'});
   if(!response.ok)throw Error('无法读取作品清单');
   all=(await response.json()).projects;
   const localDirs=['drawing-review-assistant','quote-engine','five-more-minutes','kb-permission-demo','meeting-term-fixer','qingsuan-demo','story-without-you-demo','woshangquan-radar'];
