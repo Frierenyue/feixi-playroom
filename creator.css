@@ -103,3 +103,11 @@ body:has(.press-viewer[open]){overflow:hidden}
  .press-feature h2{min-height:0}
  .press-metrics{margin:10px 0 14px}
 }
+
+.press-case{width:min(92vw,570px);max-height:80svh;overflow:auto;border:0;border-radius:14px;padding:clamp(22px,5vw,46px);background:#fffdf5;color:#182e2b;text-align:left}
+.press-case::backdrop{background:#07231f88}
+.press-case form{float:right}
+.press-case h3{font-size:15px;margin:22px 0 6px}
+.press-case p{margin:0 0 15px;line-height:1.8}
+.press-case p,.press-intro p,#wo-project-materials p,.wo-explanation p,.file-text dd{white-space:pre-line;overflow-wrap:anywhere}
+.press-case a{color:#275c51;text-decoration:underline}

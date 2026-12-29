@@ -9,12 +9,12 @@ export function openArcade(root,from,games,state,play,restore=false){
       <span><i></i> SELECT GAME <i></i></span>
     </div>
     <div class="game-pair" role="group" aria-label="选择作品">
-      ${games.map((game,i)=>`<button type="button" class="game-cart" aria-label="打开 ${game.title}">
+      ${games.map((game,i)=>`<button type="button" class="game-cart" aria-label="打开作品">
         <span class="cart-body">
           <span class="cart-top"><i></i> HKC &nbsp;·&nbsp; 0${i+1} <i></i></span>
           <span class="cart-label">
             <img alt="" src="${game.wideCoverUrl}" draggable="false">
-            <span class="cart-caption"><b>${game.title}</b><small>${game.kind}</small></span>
+            <span class="cart-caption"><b></b><small></small></span>
           </span>
           <span class="cart-ribs"></span>
           <span class="cart-start"><i></i> START</span>
@@ -26,6 +26,17 @@ export function openArcade(root,from,games,state,play,restore=false){
   </section>`;
   const scene=root.firstElementChild;
   const carts=[...scene.querySelectorAll('.game-cart')];
+  carts.forEach((card,i)=>{
+    const game=games[i];
+    card.setAttribute('aria-label','打开 '+game.title);
+    card.querySelector('.cart-caption b').textContent=game.title;
+    const caption=card.querySelector('.cart-caption small');
+    for(const part of game.kind.split(/(?=（)/u)){
+      const span=document.createElement('span');
+      span.textContent=part;
+      caption.append(span);
+    }
+  });
   const cabinet=scene.querySelector('.cabinet-entry');
   const selected=Math.max(0,games.findIndex(g=>g.id===state.lastGame));
   if(!reduced&&!restore){

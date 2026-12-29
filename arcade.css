@@ -18,7 +18,9 @@
 .cart-label img{width:100%;height:100%;object-fit:cover;transition:scale .45s}
 .cart-caption{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,#080821e6 77%);display:flex;flex-direction:column;padding:19% 6.5% 6.5%;gap:3px}
 .cart-caption b{font:700 8.15cqw/1.2 var(--type-ui);letter-spacing:.01em}
-.cart-caption small{font:500 3.8cqw/1.5 var(--type-display);color:#ffffffde}
+.cart-caption small{font:500 4.45cqw/1.42 var(--type-ui);color:#fffffff5;text-shadow:0 1px .5em #05051e;white-space:pre-line;text-wrap:balance;overflow-wrap:anywhere}
+.cart-caption small span{display:inline-block;max-width:100%}
+.cart-caption b{overflow-wrap:anywhere}
 .cart-ribs{position:absolute;bottom:12%;width:95%;height:5.2%;background:repeating-linear-gradient(to bottom,#fff7 0 .38cqw,#100e4840 .38cqw .93cqw,transparent .94cqw 1.83cqw)}
 .cart-start{position:absolute;padding:0 7%;bottom:7%;height:11%;display:flex;align-items:center;justify-content:center;gap:2cqw;border-radius:10px;box-shadow:inset 0 1cqw 1cqw #0004,0 .4cqw 0 #fffb;background:var(--dark);color:var(--light);font:800 4.75cqw/1 var(--type-display);letter-spacing:.15em}
 .cart-start i{display:block;width:0;height:0;border-style:solid;border-color:transparent transparent transparent currentColor;border-width:1.85cqw 0 1.85cqw 3cqw}
@@ -30,8 +32,10 @@
 body[data-scene=fun] .topbar .works-button{background:#16122840;border-color:#d5d4ff77;color:white;font:500 12px var(--type-ui)}
 body[data-scene=fun] .topbar .works-button:hover{background:#fcfa97;color:#101028}
 @media(max-width:650px){
- .game-pair{display:grid;grid-template-columns:repeat(2,auto);gap:clamp(12px,2.5svh,22px) 5vw}
- .game-cart{width:min(39vw,max(123px,23svh))}
+ .game-pair{display:grid;grid-template-columns:repeat(2,auto);gap:clamp(16px,2.6svh,24px) 3.5vw}
+ .game-cart{width:min(44vw,max(128px,25svh))}
+ .cart-caption small{font-size:5.45cqw}
+ .game-cart:nth-child(3){width:min(47vw,max(138px,26svh))}
  .game-cart:nth-child(3){grid-column:1/-1;justify-self:center;--angle:2deg;--across:0deg}
  .game-heading h1{font-size:clamp(39px,10vw,50px)}
  .game-shelf{padding-top:36px;gap:3.5svh}

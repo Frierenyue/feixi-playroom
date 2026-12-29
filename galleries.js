@@ -175,23 +175,12 @@ export function openPosters(root,items,state,play,restoring=false){
   return ()=>{cancelAnimationFrame(raf);ro.disconnect();release()};
 }
 
-const frames=[
-  ['桃花源','taoyuan',0],
-  ['画皮','painted-skin',0],
-  ['午夜舞会','cinderella',0],
-  ['白骨岭','white-bone',0],
-  ['桃源深处','taoyuan',2],
-  ['钟声之后','cinderella',2],
-];
-function samples(){
-  return frames.map(([title,chapter,panel])=>({title,panel,src:'./demos/story-without-you-demo/art/'+chapter+'-world.png'}));
-}
+export const cameraSrc='./assets/instant-camera-crystal.webp';
 
-export const cameraSrc='./assets/instant-camera-aero.webp';
-
-export function openFilms(root,from,play){
+export function openFilms(root,from,play,films){
+  const samples=()=>films.frames.map(({title,chapter,panel})=>({title,panel,src:'./demos/story-without-you-demo/art/'+chapter+'-world.png'}));
   root.innerHTML=`<section class="film-scene" aria-label="AIGC 影视">
-    <header class="film-mast"><h1>AIGC FILMS</h1><p>AIGC 影视 &nbsp; / &nbsp; 分镜示例</p></header>
+    <header class="film-mast"><h1></h1><p></p></header>
     <div class="gallery-stage film-stage" aria-label="拖动旋转胶片，点击查看" role="group"><div class="film-wheel"></div></div>
     <footer class="reel-controls">
       ${arrows('画面','<button class="toggle-spin" aria-label="暂停旋转"><span></span></button>')}
@@ -207,6 +196,8 @@ export function openFilms(root,from,play){
   document.body.classList.add('dark');
   const scene=root.firstElementChild;
   const find=s=>scene.querySelector(s);
+  find('.film-mast h1').textContent=films.title;
+  find('.film-mast p').textContent=films.subtitle.replace(/ {3}/g,' \u00a0 ');
   const stage=find('.film-stage'),wheel=find('.film-wheel'),toggle=find('.toggle-spin');
   const dialog=find('dialog'),still=find('.still'),input=find('input');
   let clips=samples(),cards=[],count,ang,cardWidth,radius;
@@ -310,7 +301,7 @@ export function openFilms(root,from,play){
     selected=mod(i,count);
     const clip=clips[selected];
     const index=pad(selected+1)+' / '+pad(count);
-    find('.still-title').textContent=index+'　 '+clip.title+(clip.video?'　 /　本机预览':'　 /　《故事里没有你》场景示例');
+    find('.still-title').textContent=index+'　 '+clip.title+(clip.video?'　 /　本机预览':'　 /　'+films.source);
     still.replaceChildren(visual(clip,true));
     if(!dialog.open){play();dialog.showModal()}
   }

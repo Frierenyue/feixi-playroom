@@ -1,13 +1,11 @@
 import {folderArtwork} from './folder-art.js';
 
-const settings={name:'Frieren',title:'个人信息',education:'教育经历',internship:'实习经历',skills:'个人技能',personalName:'虹口小鸡',photo:''};
-const cards=[
-  {id:'profile',body:'我喜欢把故事写成剧本，也喜欢把生活里的小问题做成可以上手体验的 AI 产品。'},
-  {id:'education',body:'上海交通大学 · 戏剧与影视硕士在读'},
-  {id:'intern',body:'陌陌 · 社交产品运营'},
-  {id:'skills',tags:'产品设计,Vibe Coding,剧本创作,AIGC 影像,视频剪辑,内容运营'}
-];
-const artwork=folderArtwork(settings,cards);
+const escapeText=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let settings,cards,artwork;
+export function configureArchive(profile){
+  ({settings,cards}=profile);
+  artwork=folderArtwork(settings,cards);
+}
 export function archiveCover(){
   const template=document.createElement('template');
   template.innerHTML=artwork;
@@ -23,8 +21,8 @@ export function openArchive(root,from){
       <button class="file-again" hidden>↺ &nbsp;重播</button>
     </div>
     <dialog class="file-text"><button aria-label="关闭">×</button>
-      <h2>Frieren</h2><p>虹口小鸡 · 个人信息</p>
-      <dl>${cards.map((c,i)=>`<dt>${['个人简介','教育经历','实习经历','个人技能'][i]}</dt><dd>${c.body||c.tags.replaceAll(',',' · ')}</dd>`).join('')}</dl>
+      <h2>${escapeText(settings.name)}</h2><p>${escapeText(settings.personalName)} · ${escapeText(settings.title)}</p>
+      <dl>${cards.map((c,i)=>`<dt>${escapeText(['个人简介',settings.education,settings.internship,settings.skills][i])}</dt><dd>${escapeText(c.body??c.tags?.replace(/[,，]/g,' · '))}</dd>`).join('')}</dl>
     </dialog>
   </section>`;
   const host=root.querySelector('#personal-folder-stage');
@@ -130,12 +128,12 @@ export function openArchive(root,from){
     sticker.insertAdjacentHTML('beforeend','<button class="charm-trigger" aria-expanded="false" aria-label="查看档案挂件"></button>');
     paper.insertAdjacentHTML('beforeend',`
       <div class="charm-pack" aria-hidden="true">
-        <div class="charm-wrap"><div class="charm-header"><b>Frieren.</b><small>HONGKOU CHICK<br>PLAYROOM &nbsp; 001</small></div>
+        <div class="charm-wrap"><div class="charm-header"><b>${escapeText(settings.name)}.</b><small>HONGKOU CHICK<br>PLAYROOM &nbsp; 001</small></div>
         <div class="key-hoop"></div><div class="bead-string"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <img src="./assets/folder-chick.svg" alt="" draggable="false"><div class="charm-end">A LITTLE IDEA, MADE REAL. &nbsp; ✷</div></div>
       </div>
       <div class="arcade-insert" aria-hidden="true">
-        <div class="little-film-top">FRIEREN <span>▶ &nbsp; 05</span></div>
+        <div class="little-film-top">${escapeText(settings.name.toUpperCase())} <span>▶ &nbsp; 05</span></div>
         <img src="./assets/arcade-pixel.webp" draggable="false" alt=""><b>PLAY<br>ROOM.</b>
         <span>纯做着玩　↗</span>
       </div>

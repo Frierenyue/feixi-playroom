@@ -1,9 +1,9 @@
 import {connectChick} from './chick.js';
 import {handLabel} from './hand-label.js?v=notes-b3';
-import {openArcade} from './arcade.js?v=pixel-arcade';
-import {play,guestbook,mountDetail} from './details.js?v=pixel-chick';
-import {archiveCover,openArchive} from './archive.js?v=pixel-arcade';
-import {openPosters,openFilms,cameraSrc} from './galleries.js?v=aero-camera';
+import {openArcade} from './arcade.js?v=textstudio1';
+import {play,guestbook,mountDetail} from './details.js?v=textstudio1';
+import {configureArchive,archiveCover,openArchive} from './archive.js?v=textstudio1';
+import {openPosters,openFilms,cameraSrc} from './galleries.js?v=textstudio1';
 
 const main=document.querySelector('#main');
 const menu=document.querySelector('.works-button');
@@ -12,7 +12,7 @@ const announce=document.querySelector('#announcer');
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
 const state={lastProject:'proofeed',lastItem:'',from:null};
 const creator='hongkou-creator';
-let all=[],coding=[],fun=[],view='',unmount=()=>{},back=()=>{},jump=()=>{};
+let films,all=[],coding=[],fun=[],view='',unmount=()=>{},back=()=>{},jump=()=>{};
 const go=id=>{location.hash=id};
 
 function portals(){
@@ -136,7 +136,7 @@ function route(){
   }else if(hash==='about')unmount=openArchive(main,origin);
   else if(hash==='vibe')unmount=openPosters(main,coding,state,play,previous.startsWith('project='));
   else if(hash==='fun')unmount=openArcade(main,origin,fun,state,play,previous.startsWith('project='));
-  else unmount=openFilms(main,origin,play);
+  else unmount=openFilms(main,origin,play,films);
   menu.textContent=inArcade?'← 返回纯做着玩':isProject?'← 返回 Vibe Coding':'← 返回作品集';
   back=menu.onclick=()=>go(inArcade?'fun':isProject?'vibe':'works');
   announce.textContent=name;
@@ -144,9 +144,12 @@ function route(){
 }
 
 async function init(){
-  const response=await fetch('./portfolio.json',{cache:'no-store'});
+  const response=await fetch('./portfolio.json?v='+Date.now(),{cache:'no-store'});
   if(!response.ok)throw Error('无法读取作品清单');
-  all=(await response.json()).projects;
+  const content=await response.json();
+  all=content.projects;
+  films=content.films;
+  configureArchive(content.profile);
   const localDirs=['drawing-review-assistant','quote-engine','five-more-minutes','kb-permission-demo','meeting-term-fixer','qingsuan-demo','story-without-you-demo','woshangquan-radar'];
   const localURL=str=>{
     if(!str)return str;
@@ -162,6 +165,8 @@ async function init(){
   }
   fun=['five-more-minutes','story-without-you','mosquito'].map(id=>all.find(p=>p.id===id)).filter(Boolean);
   coding=all.filter(p=>p.id!==creator&&!fun.includes(p));
+  const focus=new URLSearchParams(location.search).get('focus');
+  if(coding.some(p=>p.id===focus))state.lastProject=focus;
   window.addEventListener('hashchange',route);
   window.addEventListener('keydown',e=>{
     if(document.querySelector('dialog[open]')||e.defaultPrevented||e.altKey||e.metaKey||e.ctrlKey)return;
