@@ -62,7 +62,7 @@
 .toggle-spin:hover{color:#edff73!important}
 .film-upload{position:absolute;z-index:5;bottom:5.5%;right:3.3%;padding:10px 2px;color:#e2e8f8;font:500 13px var(--type-display);letter-spacing:.05em;border-bottom:1px solid #ffffff55}
 .film-upload:hover{color:#edff73;border-bottom-color:currentColor}
-.camera-zoom{position:absolute;z-index:8;top:50%;left:50%;width:330px;height:410px;margin:-205px -165px;filter:drop-shadow(0 0 42px #7b61ee69);pointer-events:none}
+.camera-zoom{position:absolute;z-index:8;top:50%;left:50%;width:330px;height:412px;margin:-206px -165px;filter:drop-shadow(0 0 42px #459cff78);pointer-events:none}
 .film-view{margin:auto;padding:0;max-width:100vw;max-height:100svh;width:100vw;height:100svh;background:#050711f2;border:0;color:white;overflow:hidden}
 .film-view[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
 .film-view::backdrop{background:#060616bf;backdrop-filter:blur(12px)}

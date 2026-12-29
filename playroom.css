@@ -48,10 +48,19 @@
 .pocket-arcade,.pocket-arcade img{width:100%;height:100%;display:block}
 .pocket-arcade i{position:absolute;left:18%;top:30%;width:48%;height:25%;border-radius:20%;background:linear-gradient(120deg,transparent 32%,#e2d8ff55 46%,transparent 59%) no-repeat;background-size:400% 100%;background-position:97% 0;transition:background-position .65s}
 
-.portal-film .portal-art{width:106%;left:-1%;aspect-ratio:1122/1392}
+.portal-film .portal-art{width:106%;left:-1%;aspect-ratio:1122/1402}
 .instant-camera,.instant-camera>img{width:100%;height:100%;display:block;position:relative;object-fit:contain}
-.camera-glow{position:absolute;left:21%;top:45.5%;width:53%;aspect-ratio:1;translate:-50% -50%;opacity:0;pointer-events:none;background:radial-gradient(closest-side,#fff 0%,#fffddddd 14%,#abf8ff7d 45%,#c3f6ff00 100%)}
-.lens-sheen{position:absolute;left:27%;top:52%;width:46%;aspect-ratio:1;border-radius:50%;background:linear-gradient(120deg,transparent 39%,#b5f4ff77 49%,transparent 59%) no-repeat;background-size:420% 100%;background-position:100% 0;transition:background-position .8s}
+/* Let the page show through the glass on either side, preserving the lens, print and shutter. */
+.instant-camera>img,.camera-zoom>img{
+  --glass:rgba(0,0,0,.6);
+  mask-image:radial-gradient(ellipse 11% 20% at 86% 71%,var(--glass) 20%,#000),
+             radial-gradient(ellipse 10% 10% at 15% 82%,var(--glass),#000),
+             radial-gradient(ellipse 10% 6% at 15% 59%,var(--glass),#000);
+  mask-composite:intersect;
+}
+.camera-zoom>img{--glass:rgba(0,0,0,.84)}
+.camera-glow{position:absolute;left:22%;top:45.5%;width:53%;aspect-ratio:1;translate:-50% -50%;opacity:0;pointer-events:none;background:radial-gradient(closest-side,#fff 0%,#f1f9ffef 14%,#9bd3ff80 45%,#c3deff00 100%)}
+.lens-sheen{position:absolute;left:27%;top:51.4%;width:46%;aspect-ratio:1;border-radius:50%;background:linear-gradient(120deg,transparent 39%,#e3f5ff92 49%,transparent 59%) no-repeat;background-size:420% 100%;background-position:100% 0;transition:background-position .8s}
 .portal-film:is(:hover,:focus-visible) .lens-sheen{background-position:0 0}
 .portal-film:is(:hover,:focus-visible) .camera-glow{animation:flickerFlash .6s ease-out .08s}
 @keyframes flickerFlash{0%,100%{opacity:0;scale:.6}28%{opacity:1;scale:1.1}}

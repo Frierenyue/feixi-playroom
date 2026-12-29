@@ -187,6 +187,8 @@ function samples(){
   return frames.map(([title,chapter,panel])=>({title,panel,src:'./demos/story-without-you-demo/art/'+chapter+'-world.png'}));
 }
 
+export const cameraSrc='./assets/instant-camera-aero.webp';
+
 export function openFilms(root,from,play){
   root.innerHTML=`<section class="film-scene" aria-label="AIGC 影视">
     <header class="film-mast"><h1>AIGC FILMS</h1><p>AIGC 影视 &nbsp; / &nbsp; 分镜示例</p></header>
@@ -200,7 +202,7 @@ export function openFilms(root,from,play){
       <div class="still-title"></div><button class="dismiss" aria-label="关闭预览">×</button>
       <button class="still-prev" aria-label="上一张">${arrow}</button><button class="still-next" aria-label="下一张">${arrow}</button>
     </dialog>
-    <div class="camera-zoom" aria-hidden="true"><img alt="" src="./assets/instant-camera.png"><span class="camera-glow"></span></div>
+    <div class="camera-zoom" aria-hidden="true"><img alt="" src="${cameraSrc}"><span class="camera-glow"></span></div>
   </section>`;
   document.body.classList.add('dark');
   const scene=root.firstElementChild;
