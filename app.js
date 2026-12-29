@@ -1,8 +1,8 @@
 import {connectChick} from './chick.js';
 import {handLabel} from './hand-label.js?v=notes-b3';
-import {openArcade} from './arcade.js';
+import {openArcade} from './arcade.js?v=pixel-arcade';
 import {play,guestbook,mountDetail} from './details.js?v=pixel-chick';
-import {archiveCover,openArchive} from './archive.js';
+import {archiveCover,openArchive} from './archive.js?v=pixel-arcade';
 import {openPosters,openFilms} from './galleries.js';
 
 const main=document.querySelector('#main');
@@ -28,7 +28,7 @@ function portals(){
     </div>`],
     ['social','自媒体增长',`<span class="chick creator-chick"></span>`],
     ['film','AIGC 影视',`<div class="instant-camera"><img src="./assets/instant-camera.png" alt="" draggable="false"><span class="camera-glow"></span><span class="lens-sheen"></span></div>`],
-    ['fun','纯做着玩',`<div class="pocket-arcade"><img src="./assets/arcade.svg" alt="" draggable="false"><i></i></div>`]
+    ['fun','纯做着玩',`<div class="pocket-arcade"><img src="./assets/arcade-pixel.webp" alt="" draggable="false"><i></i></div>`]
   ].map(([id,label,content],i)=>`<button class="portal portal-${id}" data-go="${id}" style="--n:${i}" aria-label="${label}">
     <div class="portal-body"><div class="portal-art" aria-hidden="true">${content}</div>
     <span class="portal-title" id="tag-${id}" aria-hidden="true">${handLabel(label)}</span></div></button>`).join('');

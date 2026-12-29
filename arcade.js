@@ -22,7 +22,7 @@ export function openArcade(root,from,games,state,play,restore=false){
       </button>`).join('')}
     </div>
     <p class="arcade-help">选择一张卡带，开始体验</p>
-    <div class="cabinet-entry" aria-hidden="true"><img src="./assets/arcade.svg" alt=""></div>
+    <div class="cabinet-entry" aria-hidden="true"><img src="./assets/arcade-pixel.webp" alt=""></div>
   </section>`;
   const scene=root.firstElementChild;
   const carts=[...scene.querySelectorAll('.game-cart')];

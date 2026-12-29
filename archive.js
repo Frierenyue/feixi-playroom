@@ -136,7 +136,7 @@ export function openArchive(root,from){
       </div>
       <div class="arcade-insert" aria-hidden="true">
         <div class="little-film-top">FRIEREN <span>▶ &nbsp; 05</span></div>
-        <img src="./assets/arcade.svg" draggable="false" alt=""><b>PLAY<br>ROOM.</b>
+        <img src="./assets/arcade-pixel.webp" draggable="false" alt=""><b>PLAY<br>ROOM.</b>
         <span>纯做着玩　↗</span>
       </div>
       <button class="ticket-open" aria-label="翻开海报，前往纯做着玩"></button>`);
