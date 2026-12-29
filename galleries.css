@@ -1,0 +1,117 @@
+.poster-scene,.film-scene{position:relative;height:100svh;min-height:540px;overflow:hidden;isolation:isolate;user-select:none;-webkit-user-select:none}
+.gallery-stage{position:absolute;left:0;right:0;cursor:grab;touch-action:none}
+.gallery-stage.dragging,.gallery-stage.dragging button{cursor:grabbing!important}
+.gallery-stage img,.gallery-stage button *{pointer-events:none}
+.gallery-stage button{padding:0;touch-action:none;outline-offset:6px;will-change:transform}
+.gallery-controls{display:flex;align-items:center;justify-content:center;gap:22px}
+.gallery-controls [data-step],.toggle-spin{width:47px;height:47px;display:grid;place-items:center;transition:color .2s,background .2s,transform .2s}
+.gallery-controls [data-step="-1"] svg,.still-prev svg{scale:-1 1}
+.gallery-controls button:active{transform:scale(.93)}
+/* White print gallery */
+.poster-scene{background:#fbf9fa;color:#171417;--pw:min(22.2vw,38svh,390px)}
+.poster-mast{position:absolute;inset:11.5% 4.5% auto 4.5%;display:flex;align-items:center;justify-content:space-between;pointer-events:none;z-index:1}
+.poster-mast h1{margin:0;font:1000 min(6.4vw,10.2svh)/.94 'Bodoni 72','Bodoni MT',Didot,Georgia,serif;letter-spacing:-.045em;transform:scale(1.2,.84);transform-origin:right;-webkit-text-stroke:.043em currentColor}
+.edition{display:flex;align-items:baseline;gap:.4em;color:#6d686b;font:600 15px var(--type-display);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.edition b{font-size:33px;letter-spacing:-.045em;color:#181517}
+.poster-stage{top:20%;height:67%}
+.poster-card{display:block;position:absolute;left:50%;top:50%;margin-left:calc(-.5*var(--pw));margin-top:calc(-.696*var(--pw));width:var(--pw);aspect-ratio:.718;transform-origin:50% 50%;border-radius:8px}
+.poster-card[hidden]{display:none}
+.poster-print{display:block;position:absolute;inset:0;overflow:hidden;background:#e9e4dc;border-radius:inherit;box-shadow:0 2px 4px #17101b0e,0 11px 26px -6px #2913283d,0 22px 56px -28px #16131f36;transition:transform .32s cubic-bezier(.2,.9,.32,1.2),box-shadow .32s}
+.poster-print:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 .65px #2813271f;border-radius:inherit;background:linear-gradient(140deg,#ffffff0b,transparent 35%)}
+.poster-print img{width:100%;height:100%;object-fit:cover}
+.poster-stage:not(.dragging) .poster-card:is(:hover,:focus-visible) .poster-print{transform:translateY(-4%) scale(1.036);box-shadow:0 14px 38px -10px #32172c4f,0 3px 10px #29132820}
+.paper-controls,.reel-controls{position:absolute;z-index:3;bottom:3.5%;left:50%;translate:-50% 0;text-align:center;font:13px/1.25 var(--type-display)}
+.paper-controls p,.reel-controls p{white-space:nowrap;font-size:11px;letter-spacing:.08em;color:#706c6e;margin:13px 0 0}
+.paper-controls [data-step]{border-radius:50%;border:1px solid #221c262c;background:#ffffffad}
+.paper-controls [data-step]:hover{background:#19161a;color:#fff}
+.poster-topic{min-width:165px;display:grid;gap:5px;text-align:center;padding:0 4px;white-space:nowrap}
+.poster-topic strong{font:700 clamp(16px,1.47vw,23px)/1.15 var(--type-display)}
+.poster-topic small{font-size:12px;color:#696569}
+.poster-topic:hover strong{text-decoration:underline;text-underline-offset:4px}
+/* A ring of six film negatives, each with two rows of sprocket holes. */
+.film-scene{color:#f5f5fa;background:radial-gradient(ellipse at 50% 58%,#54376160 0,transparent 37%),radial-gradient(ellipse at 50% 120%,#4567a8 0%,#23395e 35%,#101830 61%,#080a17 77%,#050509 98%)}
+.film-scene:after{content:"";pointer-events:none;position:absolute;inset:0;z-index:4;opacity:.13;background:repeating-linear-gradient(0deg,transparent 0 3px,#0006 3px 4px)}
+.film-scene:before{content:"";pointer-events:none;position:absolute;top:71%;left:12%;right:12%;height:11%;border-radius:50%;background:radial-gradient(ellipse,#0404159c,transparent 67%);filter:blur(12px)}
+.film-mast{position:absolute;inset:16% 0 auto;text-align:center;z-index:2;pointer-events:none}
+.film-mast h1{font:600 clamp(22px,min(3.15vw,5.2svh),58px)/1.05 'Courier New',monospace;letter-spacing:.36em;text-indent:.36em;margin:0;color:#f8f5ff;text-shadow:0 0 15px #c3d2ff52}
+.film-mast p{margin:15px 0 0;font:12px/1 var(--type-display);letter-spacing:.22em;color:#b8bfd4}
+.film-stage{top:23%;height:58%;display:grid;place-items:center;perspective-origin:50% 51%}
+.film-wheel{position:relative;aspect-ratio:1.36;transform-style:preserve-3d;will-change:transform}
+.negative{position:absolute;display:block;inset:0;width:100%;height:100%;border-radius:4px;color:white;background:#0a0a16;box-shadow:0 13px 26px -4px #0303128f,0 2px 3px #010104;transform-style:preserve-3d}
+.film-stock{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;filter:brightness(var(--light));border-radius:4px;background:linear-gradient(140deg,#202032 0%,#0c0c16 58%,#181b28);box-shadow:inset 0 0 0 1px #ada9ef38;transition:scale .23s cubic-bezier(.2,.7,.31,1.3);container-type:inline-size}
+.film-stock:after,.film-stock:before{content:"";position:absolute;left:3%;right:3%;height:6.1%;background:repeating-linear-gradient(90deg,#536581 0 3.55%,transparent 3.55% 5%);filter:drop-shadow(0 1px 0 #e2edff2e);opacity:.84}
+.film-stock:before{top:2.9%}
+.film-stock:after{bottom:2.9%}
+.aperture{position:absolute;inset:11.6% 2.8% 11.7%;border-radius:2px;overflow:hidden;background:#131426;isolation:isolate}
+.aperture:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 25px #07061b59,inset 0 0 0 1px #cfbfea35;background:linear-gradient(112deg,#ffffff19 3%,transparent 31%);pointer-events:none}
+.aperture img,.still img{position:absolute;inset:0;width:100%;height:300%;object-fit:fill;transform:translateY(calc(var(--frame)*-33.3333333%));max-width:none}
+.aperture video,.still video{width:100%;height:100%;object-fit:contain;background:#07070c}
+.aperture video{object-fit:cover}
+.reel-index,.reel-name{position:absolute;z-index:1;bottom:2.15%;background:#101020;color:white;padding:.75% 2%;font:600 2.92cqw/1.14 var(--type-display);letter-spacing:.09em}
+.reel-index{right:6%}
+.reel-name{left:5%;max-width:66%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.film-stage:not(.dragging) .negative:is(:hover,:focus-visible) .film-stock{filter:brightness(1.1);scale:1.035}
+.reel-controls{bottom:6%}
+.reel-controls p{color:#d6deef}
+.reel-controls .gallery-controls{gap:min(11vw,168px)}
+.reel-controls .gallery-controls button{color:#131728;background:#e5eafa;border-radius:2px;box-shadow:0 3px 0 #8996b3,0 6px 10px #07061247}
+.reel-controls .gallery-controls button:hover{background:#edff73}
+.reel-controls .gallery-controls .toggle-spin{border-radius:50%;height:40px;width:40px;background:transparent;color:#f0f5ff;border:1px solid #f0f5ff8c;box-shadow:none}
+.toggle-spin span{width:11px;height:13px;border-left:4px solid currentColor;border-right:4px solid currentColor}
+.toggle-spin.paused span{border-width:7px 0 7px 11px;border-style:solid;border-color:transparent transparent transparent currentColor;display:block;margin-left:3px}
+.toggle-spin:hover{color:#edff73!important}
+.film-upload{position:absolute;z-index:5;bottom:5.5%;right:3.3%;padding:10px 2px;color:#e2e8f8;font:500 13px var(--type-display);letter-spacing:.05em;border-bottom:1px solid #ffffff55}
+.film-upload:hover{color:#edff73;border-bottom-color:currentColor}
+.camera-zoom{position:absolute;z-index:8;top:50%;left:50%;width:330px;height:410px;margin:-205px -165px;filter:drop-shadow(0 0 42px #7b61ee69);pointer-events:none}
+.film-view{margin:auto;padding:0;max-width:100vw;max-height:100svh;width:100vw;height:100svh;background:#050711f2;border:0;color:white;overflow:hidden}
+.film-view[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.film-view::backdrop{background:#060616bf;backdrop-filter:blur(12px)}
+.film-view .still{width:min(80vw,125svh);aspect-ratio:948/553;position:relative;overflow:hidden;box-shadow:0 20px 100px #0009;border-radius:3px}
+.film-view .still:has(video){width:min(88vw,135svh);height:78svh}
+.film-view .still-title{font:14px var(--type-display);letter-spacing:.04em;color:#dddfee;max-width:85vw;overflow-wrap:anywhere}
+.film-view button{width:48px;height:48px;position:absolute;top:calc(50% - 24px);display:grid;place-items:center;border-radius:50%;border:1px solid #fcfcff4a;color:white;font:32px/1 var(--type-display)}
+.film-view button:hover{background:#fff;color:#1a1a1f}
+.film-view .dismiss{top:4vh;right:4vw}
+.still-prev{left:2vw}.still-next{right:2vw}
+@media(max-width:920px) and (min-aspect-ratio:9/10){
+ .poster-scene{--pw:min(24vw,36.5svh)}
+}
+@media(max-aspect-ratio:9/10){
+ .poster-scene{--pw:min(49vw,34svh)}
+ .poster-mast{top:15%;left:6%;right:6%}
+ .poster-mast h1{font-size:8.8vw;transform:scaleX(1.1)}
+ .edition{font-size:12px}
+ .edition b{font-size:24px}
+ .poster-stage{top:21%;height:59%}
+ .paper-controls{bottom:8%}
+ .paper-controls p{margin-top:19px}
+ .paper-controls .gallery-controls{gap:13px}
+ .poster-topic{min-width:148px}
+ .film-stage{top:21%;height:56%}
+ .film-mast{top:19%}
+ .film-mast h1{font-size:clamp(23px,6.5vw,38px);letter-spacing:.25em}
+ .film-mast p{font-size:11px;margin-top:13px;letter-spacing:.12em}
+ .reel-controls{bottom:15%}
+ .reel-controls .gallery-controls{gap:13vw}
+ .film-upload{bottom:5%;left:50%;right:auto;translate:-50%;white-space:nowrap}
+ .film-view .still{width:96vw}
+ .film-view .still-title{font-size:12px;margin-top:12px}
+ .film-view .still-prev,.film-view .still-next{top:auto;bottom:9%}
+ .film-view .still-prev{left:30%}.film-view .still-next{right:30%}
+ .film-view .still:has(video){width:100vw;height:55svh}
+}
+@media(max-height:625px) and (min-aspect-ratio:9/10){
+ .poster-mast{top:14%}.poster-mast h1{font-size:8.1svh}
+ .film-mast{top:15%}.film-mast p{margin-top:7px}
+ .reel-controls{bottom:4%}
+ .film-stage{top:22%;height:57%}
+ .poster-scene{--pw:min(22vw,34svh)}
+ .paper-controls{bottom:3%}
+ .paper-controls p{margin-top:6px}
+}
+.poster-mast h1{word-spacing:.1em}
+.reel-controls{width:max-content}
+.film-scene .reel-controls p{display:block;margin:16px auto 0}
+body[data-scene="film"] .topbar .works-button{background:transparent;color:#f0f1fa;border-color:#abbcec4a;font:500 12px var(--type-ui)}
+body[data-scene="film"] .topbar .works-button:hover{background:#f2f3ff;color:#10122f}
+@media(max-width:700px){.film-scene .reel-controls p{font-size:0}.film-scene .reel-controls p:after{content:"左右滑动旋转　点击查看";font-size:11px}}
