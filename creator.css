@@ -7,7 +7,9 @@
 .press button:focus-visible,.press a:focus-visible{outline-color:var(--hot)}
 .press-profile{max-width:430px}
 .press-title{display:flex;gap:clamp(12px,1.1vw,18px);align-items:center;touch-action:pan-y;user-select:none;container-type:inline-size}
-.press-title img{flex:none;width:clamp(66px,24cqi,110px);height:auto;aspect-ratio:1179/1334;object-fit:contain;filter:drop-shadow(0 4px 3px #4125111a);pointer-events:none}
+/* The same sprite as the player, framed around its 320 × 360 region at (130,568). */
+.creator-chick{display:block;width:100%;height:auto;aspect-ratio:320/360;background-size:calc(1536 / 320 * 100%) calc(1024 / 360 * 100%);background-position:calc(130 / (1536 - 320) * 100%) calc(568 / (1024 - 360) * 100%);background-repeat:no-repeat}
+.press-title .creator-chick{flex:none;width:clamp(66px,24cqi,110px);filter:drop-shadow(0 4px 3px #4125111a);pointer-events:none}
 .press-title>div{min-width:0;flex:1;container-type:inline-size}
 .press-title p{margin:0;color:var(--hot);font-size:14px;font-weight:600}
 .press-title h1{margin:5px 0 0;font:700 22px/1.22 var(--type-ui);font-size:clamp(16px,11.1cqi,36px);letter-spacing:-.045em}
@@ -64,7 +66,7 @@ body:has(.press-viewer[open]){overflow:hidden}
 @media(max-width:840px){
  .press{max-width:720px;grid-template-columns:100%;align-items:start;gap:0;padding:24px 20px;min-height:0}
  .press-profile{display:contents}
- .press-title img{width:clamp(62px,21cqi,85px)}
+ .press-title .creator-chick{width:clamp(62px,21cqi,85px)}
  .press-title p{font-size:13px}
  .press-intro{margin:15px 0 18px;font-size:15px;line-height:1.65}
  .press-intro p{margin-bottom:4px}

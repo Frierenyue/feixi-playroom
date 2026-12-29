@@ -1,7 +1,7 @@
 import {connectChick} from './chick.js';
 import {handLabel} from './hand-label.js?v=notes-b3';
 import {openArcade} from './arcade.js';
-import {play,guestbook,mountDetail} from './details.js?v=feixi1';
+import {play,guestbook,mountDetail} from './details.js?v=pixel-chick';
 import {archiveCover,openArchive} from './archive.js';
 import {openPosters,openFilms} from './galleries.js';
 
@@ -26,8 +26,7 @@ function portals(){
       <span class="code-bar"></span></div>
       <svg class="cursor-art" viewBox="0 0 26 32" aria-hidden="true"><path fill="#161519" d="M2 1h3v3h3v3h3v3h3v3h3v3h3v3h3v3h-9v3h2v3h2v3h-6v-3h-2v-3H8v-3H6v2H4v2H2Z"/><path fill="#fff" d="M4 5h1v2h3v3h3v3h3v3h3v3h-6v3H9v-3H7v1H6v1H4Z"/></svg>
     </div>`],
-    ['social','自媒体增长',`<img class="creator-figure" src="./assets/feixi-ai-hen.png" width="1179" height="1334"
-      alt="肥西小母鸡汤（AI版）" draggable="false">`],
+    ['social','自媒体增长',`<span class="chick creator-chick"></span>`],
     ['film','AIGC 影视',`<div class="instant-camera"><img src="./assets/instant-camera.png" alt="" draggable="false"><span class="camera-glow"></span><span class="lens-sheen"></span></div>`],
     ['fun','纯做着玩',`<div class="pocket-arcade"><img src="./assets/arcade.svg" alt="" draggable="false"><i></i></div>`]
   ].map(([id,label,content],i)=>`<button class="portal portal-${id}" data-go="${id}" style="--n:${i}" aria-label="${label}">

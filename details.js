@@ -1,7 +1,7 @@
 var Fe={b485452c:["\u4E92\u8054\u7F51\u6C42\u804C","9,359","1.1\u4E07","70"],b2fe3049:["AI \u5DE5\u5177","2,064","2,960","92"],"211d497e":["\u8003\u7814\u7ECF\u5386","3,091","866","167"],"945f78ae":["AI \u89C2\u5BDF","1,285","786","301"],be1623db:["\u804C\u573A\u968F\u7B14","850","700","5"]},I=e=>String(e??"").replace(/[&<>"']/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[t]),he=e=>String(e).padStart(2,"0");function ke(e,t,{onNeighbor:i,media:s}){document.body.classList.add("wo-showcase-page","creator-page");let c=t.images.filter(d=>d.type!=="video"),u=c.find(d=>d.url.endsWith("/million.jpg")),f=c.filter(d=>d!==u),n=d=>Fe[d.url.split("/").pop().slice(0,8)]||["\u56FE\u6587\u7B14\u8BB0"],h=t.caseStudy||{},L=(h.results||"").split(`
 `).map(d=>d.split(" "));e.innerHTML=`<section class="press" aria-label="${I(t.title)}自媒体作品">
     <aside class="press-profile">
-      <div class="press-title"><img src="${I(s(t.coverUrl))}" alt=""><div>
+      <div class="press-title"><span class="chick creator-chick" aria-hidden="true"></span><div>
         <p>${I(t.subtitle)}</p><h1>${I(t.title).replace(/（[^（）]+）$/, '<span>$&</span>')}</h1>
       </div></div>
       <div class="press-intro"><p>${I(t.summary)}</p><small>${I(h.role)}</small></div>
