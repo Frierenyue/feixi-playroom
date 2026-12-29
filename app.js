@@ -7,6 +7,8 @@ import {openPosters,openFilms,cameraSrc} from './galleries.js?v=xp-print1';
 
 const main=document.querySelector('#main');
 const menu=document.querySelector('.works-button');
+const editLink=document.querySelector('.edit-entry');
+const editorURL=location.origin==='http://127.0.0.1:47846'?'http://127.0.0.1:47845/':'./edit.html';
 const brand=document.querySelector('.brand');
 const announce=document.querySelector('#announcer');
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
@@ -107,11 +109,18 @@ function home(opened){
   return ()=>{observer.disconnect();motion.cleanup();timers.forEach(clearTimeout)};
 }
 
+function linkEditor(section){
+  // A preview returns to the tab the user was editing, even on a multi-work gallery.
+  const direct=typeof section==='string' && !editLink.dataset.preview;
+  editLink.href=editorURL+(direct?'#'+encodeURIComponent(section)+'/main':'');
+}
 function route(){
   const hash=location.hash.slice(1),previous=view;
   if(hash==='main'){main.tabIndex=-1;main.focus();return}
   const id=new URLSearchParams(hash).get('project');
   const project=all.find(p=>p.id===(hash==='social'?creator:id));
+  const section=project?.id || ({about:'about',film:'film',fun:state.lastGame||'mosquito',vibe:state.lastProject})[hash];
+  linkEditor(section);
   unmount();
   view=hash;
   menu.removeAttribute('aria-expanded');
@@ -147,6 +156,16 @@ async function init(){
   const response=await fetch('./portfolio.json?v='+Date.now(),{cache:'no-store'});
   if(!response.ok)throw Error('无法读取作品清单');
   const content=await response.json();
+  const draft=new URLSearchParams(location.search).get('preview');
+  if(draft){
+    const {previewDraft}=await import('./drafts.js?v=desk1');
+    if(previewDraft(content,draft)){
+      editLink.dataset.preview='true';
+      editLink.textContent='返回编辑';
+      editLink.title='正在预览此浏览器的草稿';
+      document.title='草稿预览 · PLAYROOM';
+    }
+  }
   all=content.projects;
   films=content.films;
   configureArchive(content.profile);
@@ -168,6 +187,10 @@ async function init(){
   coding=all.filter(p=>p.id!==creator&&!fun.includes(p));
   const focus=new URLSearchParams(location.search).get('focus');
   if(coding.some(p=>p.id===focus))state.lastProject=focus;
+  // The carousel can change its highlighted project without changing the URL.
+  for(const event of ['focus','click','contextmenu','auxclick']){
+    editLink.addEventListener(event,()=>{if(view==='vibe')linkEditor(state.lastProject)});
+  }
   window.addEventListener('hashchange',route);
   window.addEventListener('keydown',e=>{
     if(document.querySelector('dialog[open]')||e.defaultPrevented||e.altKey||e.metaKey||e.ctrlKey)return;

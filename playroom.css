@@ -220,3 +220,29 @@
  .portal:is(:focus-visible,:hover) .portal-title{opacity:1}
  .portals:has(.portal:hover) .portal:focus-visible:not(:hover) .portal-title{opacity:1}
 }
+
+/* Keep editing accessible in the light and dark navigation bars. */
+.topbar nav .edit-entry{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:7px 12px;border-radius:8px;border-color:color-mix(in srgb,currentColor 21%,transparent);font:550 12px/1.4 var(--type-ui);color:inherit;text-decoration:none}
+.topbar nav .edit-entry:hover,.topbar nav .edit-entry:focus-visible{background:#ffdf57;color:#181818;border-color:#ebc83c}
+.topbar nav .edit-entry:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.topbar nav .edit-entry svg{flex-shrink:0}
+.topbar nav .edit-entry[data-preview]{background:#ffdf57;color:#181818}
+@media(max-width:700px){
+  .topbar nav .edit-entry{padding:6px 9px;font-size:11px;gap:4px}
+  .topbar nav .edit-entry svg{width:13px}
+  .dark .topbar nav{gap:8px}
+  .topbar .brand{white-space:nowrap}
+}
+@media(max-width:460px){
+  .topbar nav{gap:10px}
+  .dark .topbar nav .works-button{font-size:11px;padding:8px}
+  .topbar nav .edit-entry svg{display:none}
+  .topbar .brand{gap:4px;font-size:10px}
+  .topbar nav .sound{font-size:9px}
+}
+@media(max-width:370px){
+  .topbar nav .sound{max-width:none}
+  .topbar nav{gap:8px}
+  .topbar .brand{max-width:none}
+}
+@media(max-width:335px){.topbar .brand>span{display:none}}

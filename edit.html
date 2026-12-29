@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>文案编辑室 · PLAYROOM</title>
+<link rel="icon" href="./assets/folder-chick.svg">
+<link rel="stylesheet" href="./arcade.css?v=dc800-1">
+<link rel="stylesheet" href="./edit.css?v=desk1">
+<script type="module" src="./edit.js?v=desk1"></script>
+</head>
+<body>
+<header class="top">
+  <button class="icon menu" id="menu" aria-label="选择作品" aria-expanded="false" data-icon="menu"></button>
+  <a class="brand" href="./#works" aria-label="返回作品集"><i class="chick"></i><strong>PLAYROOM</strong><span>文案编辑室</span></a>
+  <span role="status" id="saveState">读取文案中…</span>
+  <button class="btn flat" disabled id="preview" data-icon="external">预览</button>
+  <button class="btn primary" id="publish" disabled data-icon="upload">发布到作品集</button>
+</header>
+<div class="workspace">
+  <button id="shade" aria-label="收起作品列表"></button>
+  <aside id="sidebar" aria-label="作品目录">
+    <div class="search" data-icon="search"><input type="search" aria-label="搜索作品" placeholder="搜索作品" id="search"></div>
+    <nav id="contents" aria-label="切换作品"></nav>
+    <div class="bottom"><button disabled id="history" data-icon="history">历史与备份</button>
+      <a id="visit" data-icon="back" href="./#works">返回作品集</a></div>
+  </aside>
+  <main id="editor">
+    <div class="pageHeader"><div class="crumb" id="crumb"></div>
+      <div class="headline"><h1 id="title">作品编辑</h1><button id="undo" data-icon="undo" hidden>还原本页</button></div>
+    </div>
+    <div id="tabs" aria-label="编辑栏目"></div>
+    <section id="fields" aria-label="文案内容"></section>
+  </main>
+  <aside class="viewer" aria-label="实时预览">
+    <div class="previewTitle"><span>实时预览</span><div id="switch"></div></div>
+    <div id="sample"></div>
+    <button disabled id="expand" class="btn flat" data-icon="expand">打开完整预览</button>
+    <p id="tip"></p>
+  </aside>
+</div>
+<div id="warning" role="alert" hidden></div>
+<dialog id="modal" aria-labelledby="modalTitle">
+  <div class="dialogTop"><h2 id="modalTitle"></h2><button class="icon" id="close" data-icon="close" aria-label="关闭"></button></div>
+  <div id="body"></div>
+  <div id="actions"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>
