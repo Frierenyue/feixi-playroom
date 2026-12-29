@@ -1,5 +1,6 @@
 import {browserDrafts,forPublication} from './drafts.js?v=desk1';
-let notebook;
+import {sendChanges,rememberRelease,pendingRelease} from './sync.js?v=sync1';
+let notebook, releaseTimer, release='';
 
 const $=id=>document.getElementById(id);
 const el=(tag,cls,text)=>{const n=document.createElement(tag); if(cls)n.className=cls; if(text!=null)n.textContent=text;return n};
@@ -78,7 +79,7 @@ function mark(){
   });
   document.querySelectorAll('.tab').forEach(b=>b.classList.toggle("dirty",current().tabs.find(t=>t.key===b.dataset.key)?.items.some(f=>f.path&&edited(id+'.'+f.path))));
   $('undo').hidden=!changed.has(id);
-  $('publish').title=keys().length?'查看 '+keys().length+' 处修改并发布':'没有待发布的修改';
+  $('publish').title=keys().length?'直接同步 '+keys().length+' 处修改到 GitHub':'没有待同步的修改';
   $('publish').disabled=!keys().length||locked;
   $('title').textContent=coverName(id);
 }
@@ -229,7 +230,7 @@ function sample(){
   if(!special)for(const [key,label] of [["cover",isFun(id)?"卡带":id===social?'账号':"封面"],["detail","详情"]]){
     const b=button(label,()=>{mode=key;sample()});b.setAttribute("aria-pressed",String(key===mode));$('switch').append(b);
   }
-  let tip='草稿仅保存在当前浏览器。只有仓库维护者可以发布到公开作品集。';
+  let tip='输入时自动保存草稿。点「完成并同步」后，所有修改会一起提交到 GitHub 并更新作品集。';
   if(mode==='cover'){
     const art=el("div","sampleArt"+(isFun(id)?" fun":""));box.append(art);
     if(isFun(id)){
@@ -288,7 +289,7 @@ function errorMessage(err){
   }
 }
 function saved(){
-  status(keys().length?'草稿已存':'已载入文案');
+  status(keys().length?'草稿已存 · '+keys().length+' 处':release||'已载入文案');
   $('warning').hidden=true;
 }
 function schedule(){
@@ -362,83 +363,70 @@ function confirmUndo(){
   },'btn primary');
   modal("还原本页文案？",[el("p","","将「"+coverName(id)+"」的 "+paths.length+" 处改动还原至发布版，其他作品保持不变。")],[cancel(),restore]);
 }
-function fieldLabel(k){
-  const item=k.split('.')[0],path=k.slice(item.length+1),w=works.get(item);
-  for(const t of w.tabs){
-    const f=t.items.find(f=>f.path===path);
-    if(f)return [coverName(item),f.section,f.label].filter(Boolean).join("  ·  ");
-  }
-  return path;
-}
-// GitHub handles authentication and the final commit. The static site has no
-// write credentials. An optional local review is started only by the user.
-function githubEditor(json) {
-  const target='https://github.com/Frierenyue/feixi-playroom/edit/main/portfolio.json';
-  const open=el('a','btn primary','打开 GitHub 编辑页 ↗');
-  open.href=target;open.rel='noopener noreferrer';open.target='_blank';
-  const steps=el('p','','用有写入权限的 GitHub 账号登录，在 portfolio.json 编辑框内全选并粘贴，核对改动后点「Commit changes」。');
-  const info=el('p','help release-note','提交后等作品集更新，再刷新此页。草稿会在对应的文字上线后自动清除。');
-  const manual=()=>{
-    const area=el('textarea','copy-fallback');
-    area.readOnly=true;area.value=json;area.setAttribute('aria-label','完整作品文案');
-    modal('复制完整文案',[el('p','','请先复制下方已选中的全部内容。'),area,steps,info],[cancel('返回'),open]);
-    area.focus();area.select();
+function watchRelease(doc,commit){
+  clearTimeout(releaseTimer);
+  release='GitHub 已同步';
+  if(!keys().length)status(release);
+  const start=Date.now();
+  const poll=async()=>{
+    try{
+      const live=await readPortfolio();
+      if(live.revision>=doc.revision){
+        pendingRelease(live);
+        if(state.doc.revision!==doc.revision)return;
+        release='公开页已更新';
+        if(!keys().length)status(release);
+        $('visit').href=state.public+'?v='+commit.slice(0,8)+'#works';
+        notice('公开作品集已更新');
+        return;
+      }
+    }catch{}
+    if(Date.now()-start<240000 && state.doc.revision===doc.revision)releaseTimer=setTimeout(poll,9500);
   };
-  if(!navigator.clipboard?.writeText){manual();return}
-  navigator.clipboard.writeText(json).then(()=>{
-    modal('文案已复制，去 GitHub 提交',[steps,info],[cancel('返回'),open]);
-  },manual);
+  releaseTimer=setTimeout(poll,9000);
 }
-function localReview(){
-  const target='http://127.0.0.1:47845';
-  const ticket=crypto.randomUUID();
-  const changes=keys().map(k=>({key:k,before:state.base[k],after:edits[k]}));
-  const receiver=window.open(target+'/#review-'+ticket,'_blank');
-  if(!receiver){errorMessage(new Error('请允许打开本机确认页，或选择通过 GitHub 发布。'));return}
-  const stop=()=>{clearTimeout(timerId);window.removeEventListener('message',ready)};
-  const ready=event=>{
-    if(event.origin!==target || event.source!==receiver || event.data?.reviewReady!==ticket)return;
-    stop();
-    receiver.postMessage({ticket,changes},target);
-    closeModal();notice('请在本机编辑室复核改动。线上更新后，刷新此页即可。');
-  };
-  const timerId=setTimeout(()=>{
-    stop();
-    errorMessage(new Error('本机服务未连接。请双击「启动作品集编辑器.command」后重试，或通过 GitHub 提交。'));
-  },8000);
-  window.addEventListener('message',ready);
-}
-async function publishDialog(){
+async function synchronize(){
   if(!keys().length||locked)return;
   lock(true);
+  const action=$('publish').lastChild;
+  let committed=false;
   try{
     await flush();
-    const latest=await readPortfolio();
-    await flush();
-    notebook.verify(state.version);
-    if(JSON.stringify(latest)!==JSON.stringify(state.doc)){
-      throw new Error('作品集有更新。请刷新后对照新版检查草稿，再提交。');
-    }
-    if(!keys().length)return;
-    const json=JSON.stringify(forPublication(latest,edits),null,2)+'\n';
-    const diff=keys().map(k=>{
-      const row=el('div','change');
-      row.append(el('b','',fieldLabel(k)),el('p','before','−  '+(state.base[k]||'（空）')),el('p','after','＋  '+(edits[k]||'（空）')));
-      return row;
+    const next=forPublication(state.doc,edits);
+    const changes=keys().map(key=>({key,before:state.base[key],after:edits[key]}));
+    const copy=notebook.save(state.version,edits,true);
+    state.version=copy.version;state.history=copy.history;
+    const {revision,updatedAt}=state.doc;
+    document.querySelector('.workspace').inert=true;
+    $('preview').disabled=true;
+    action.textContent='同步中…';status('正在提交 '+changes.length+' 处');
+    const result=await sendChanges(()=>{
+      notebook.verify(state.version);
+      return {changes,revision,updatedAt};
     });
-    const submit=run=>()=>{
-      try{
-        const next=notebook.save(state.version,edits,true);
-        state.version=next.version;state.history=next.history;
-        run();
-      }catch(err){errorMessage(err)}
-    };
-    modal('核对 '+diff.length+' 处修改',[
-      el('p','','在 GitHub 提交后，访客才能看到修改。只有仓库维护者可以发布。'),
-      el('p','help','已启动 Mac 文案编辑室时，也可以选「本机发布」，在原编辑室确认。'),...diff
-    ],[cancel('继续编辑'),button('本机发布',submit(localReview),'btn flat'),
-       button('复制文案，去 GitHub',submit(()=>githubEditor(json)),'btn primary','external')]);
-  }catch(err){errorMessage(err)}finally{lock(false)}
+    committed=true;
+    next.revision=result.revision;next.updatedAt=result.updatedAt;
+    rememberRelease(result,next);
+    notebook.verify(state.version);
+    const pos=$('editor').scrollTop;
+    notebook=browserDrafts(next);
+    init(notebook.load());
+    $('editor').scrollTop=pos;
+    watchRelease(next,result.commit);
+    notice(changes.length+' 处修改已同步到 GitHub，公开页正在更新。');
+  }catch(err){
+    status(committed?'已提交，请刷新':'草稿已保留',committed);
+    modal(committed?'已同步，另一个窗口有新草稿':'同步未完成',[
+      el('p','',committed?'本次修改已提交。刷新后可以继续编辑另一页保存的新草稿。':err.message),
+      el('p','help',committed?'':'本次草稿保存在这个浏览器中。')
+    ],committed?[button('刷新',()=>location.reload(),'btn primary')]:
+      [cancel('继续编辑'),button('重试同步',()=>{closeModal();synchronize()},'btn primary','upload')]);
+  }finally{
+    action.textContent='完成并同步';
+    document.querySelector('.workspace').inert=false;
+    $('preview').disabled=false;
+    lock(false);
+  }
 }
 function download(){
   const blob=new Blob([JSON.stringify({portfolio:"feixi-playroom",date:new Date().toISOString(),texts:{...state.base,...edits}},null,2)],{type:'application/json'});
@@ -462,7 +450,7 @@ function restore(snapshot,imported=null){
       $('modal').close();notice('已恢复为浏览器草稿，公开网站没有变动。');
     }catch(e){errorMessage(e)}finally{lock(false)}
   },'btn primary');
-  modal('将备份恢复为草稿？',[el('p','','这将还原备份中匹配的所有作品文案。如有未发布的草稿会先为你留一份备份，确认发布后才会更新公开网站。')],[cancel(),run]);
+  modal('将备份恢复为草稿？',[el('p','','这将还原备份中匹配的所有作品文案。如有未发布的草稿会先为你留一份备份，点「完成并同步」后才会更新公开网站。')],[cancel(),run]);
 }
 function importCopy(){
   const picker=el('input');picker.type='file';picker.accept=".json,application/json";
@@ -479,7 +467,7 @@ function importCopy(){
   picker.click();
 }
 function historyDialog(){
-  const nodes=[el('p','help','提交和整页还原前会自动备份，最近 12 份保存在此浏览器。更换设备前请先导出文案。')];
+  const nodes=[el('p','help','同步和整页还原前会自动备份，最近 12 份保存在此浏览器。更换设备前请先导出文案。')];
   for(const key of state.history){
     const row=el('div','record');
     row.append(el("span","",new Date(key).toLocaleString('zh-CN',{hour12:false})),button('恢复',()=>restore(key)));nodes.push(row);
@@ -496,10 +484,10 @@ $('modal').onclick=e=>{if(e.target===$('modal')&&!locked){const r=e.target.getBo
 $('preview').onclick=()=>preview(false);
 $('expand').onclick=()=>preview(mode==='cover');
 $('undo').onclick=confirmUndo;
-$('publish').onclick=publishDialog;
+$('publish').onclick=synchronize;
 $('history').onclick=historyDialog;
 addEventListener('keydown',ev=>{
-  if(state&&(ev.metaKey||ev.ctrlKey)&&ev.key.toLowerCase()==='s'){
+  if(state&&!locked&&(ev.metaKey||ev.ctrlKey)&&ev.key.toLowerCase()==='s'){
     ev.preventDefault();flush().then(()=>notice('浏览器草稿已保存')).catch(()=>{});
   }
   if(ev.key==='Escape')showMenu(false);
@@ -512,9 +500,12 @@ async function readPortfolio(){
   return r.json();
 }
 async function start(){
-  const doc=await readPortfolio();
+  const published=await readPortfolio();
+  const pending=pendingRelease(published);
+  const doc=pending?.doc||published;
   notebook=browserDrafts(doc);
   init(notebook.load());
+  if(pending)watchRelease(doc,pending.commit);
 }
 start().catch(err=>{
   status('读取失败',false);

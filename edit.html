@@ -9,8 +9,8 @@
 <title>文案编辑室 · PLAYROOM</title>
 <link rel="icon" href="./assets/folder-chick.svg">
 <link rel="stylesheet" href="./arcade.css?v=dc800-1">
-<link rel="stylesheet" href="./edit.css?v=desk1">
-<script type="module" src="./edit.js?v=desk1"></script>
+<link rel="stylesheet" href="./edit.css?v=sync1">
+<script type="module" src="./edit.js?v=sync1"></script>
 </head>
 <body>
 <header class="top">
@@ -18,7 +18,7 @@
   <a class="brand" href="./#works" aria-label="返回作品集"><i class="chick"></i><strong>PLAYROOM</strong><span>文案编辑室</span></a>
   <span role="status" id="saveState">读取文案中…</span>
   <button class="btn flat" disabled id="preview" data-icon="external">预览</button>
-  <button class="btn primary" id="publish" disabled data-icon="upload">发布到作品集</button>
+  <button class="btn primary" id="publish" title="将全部修改直接同步到 GitHub" disabled data-icon="upload">完成并同步</button>
 </header>
 <div class="workspace">
   <button id="shade" aria-label="收起作品列表"></button>
