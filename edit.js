@@ -109,9 +109,33 @@ function schema(p){
     return tabs;
   }
   const creator=p.id===social,cart=isFun(p.id);
+  function mediaFields(){
+    if(p.images.length||p.caseStudy.sources.length){
+      if(cart)slot.items.push({media:true});
+      else tab("images",creator?'精选笔记':'相册与来源');
+      p.images.forEach((im,i)=>{
+        heading(creator?(im.topic?'笔记 '+(i+1):'纪念卡'):'图片 '+(i+1),i,im.url);
+        field("images."+i+".caption",creator?"标题":"图片说明",2);
+        for(const [k,l] of [['topic','笔记分类'],['likes','点赞数'],['saves','收藏数'],['comments','评论数']])field("images."+i+"."+k,l);
+      });
+      if(p.caseStudy.sources.length)heading('来源链接');
+      p.caseStudy.sources.forEach((_,i)=>field("caseStudy.sources."+i+".label","来源 "+(i+1)+" 的显示文字"));
+    }
+  }
+  if(cart){
+    tab('main','作品介绍');
+    field('title','作品名称');
+    field('kind','卡带介绍',2);
+    field('subtitle','详情页副标题');
+    field('summary','作品简介',6);
+    field('notice','演示提示',2);
+    field('demoLabel','演示标题');
+    mediaFields();
+    return tabs;
+  }
   tab('main','基本信息');
   field('title',creator?'账号名称':'作品名称');
-  if(!creator)field('kind',cart?'卡带介绍':'封面介绍',2);
+  if(!creator)field('kind','封面介绍',2);
   field('subtitle',creator?'账号副标题':'详情页副标题');
   field('summary',creator?'账号简介':'作品简介',3);
   if(creator){
@@ -151,20 +175,11 @@ function schema(p){
       for(const [k,l,n] of [['title','功能名称'],['sub','小标题'],['question','引导问题',2],['description','功能说明',3],['design','为什么这样设计',3],['try','现在试一试',2],['nextLabel','下一步按钮']])field("features."+i+"."+k,l,n);
     });
   }
-  if(p.images.length||p.caseStudy.sources.length){
-    tab("images",creator?'精选笔记':'相册与来源');
-    p.images.forEach((im,i)=>{
-      heading(creator?(im.topic?'笔记 '+(i+1):'纪念卡'):'图片 '+(i+1),i,im.url);
-      field("images."+i+".caption",creator?"标题":"图片说明",2);
-      for(const [k,l] of [['topic','笔记分类'],['likes','点赞数'],['saves','收藏数'],['comments','评论数']])field("images."+i+"."+k,l);
-    });
-    if(p.caseStudy.sources.length)heading('来源链接');
-    p.caseStudy.sources.forEach((_,i)=>field("caseStudy.sources."+i+".label","来源 "+(i+1)+" 的显示文字"));
-  }
+  mediaFields();
   return tabs;
 }
 function select(item,key='main'){
-  id=item;part=key;mode=['main','labels','frames'].includes(part)?'cover':'detail';
+  id=item;part=key;mode=!isFun(item)&&['main','labels','frames'].includes(part)?'cover':'detail';
   history.replaceState(null,"","#"+encodeURIComponent(id)+"/"+part);
   try{localStorage.setItem('feixi-playroom:last',location.hash.slice(1))}catch{}
   const group=groups().find(([,a])=>a.includes(id))[0];
@@ -192,6 +207,11 @@ function form(){
       if(f.img)row.append(picture(f.img));
       else if(f.index!=null)row.append(el("span","num",String(f.index+1).padStart(2,"0")));
       row.append(el("h3","",f.heading));root.append(row);continue;
+    }
+    if(f.media){
+      root=el('details','legacy');
+      root.append(el('summary','','相册与来源'));
+      form.append(root);continue;
     }
     if(f.legacy){
       root=el('details','legacy');
@@ -227,7 +247,7 @@ function form(){
 function sample(){
   const w=current(),box=$("sample"),scroll=box.querySelector('.sheet')?.scrollTop||0,special=id==="about"||id==="film";
   box.replaceChildren();$('switch').replaceChildren();
-  if(!special)for(const [key,label] of [["cover",isFun(id)?"卡带":id===social?'账号':"封面"],["detail","详情"]]){
+  if(!special)for(const [key,label] of [["cover",isFun(id)?"卡带":id===social?'账号':"封面"],["detail",isFun(id)?"介绍":"详情"]]){
     const b=button(label,()=>{mode=key;sample()});b.setAttribute("aria-pressed",String(key===mode));$('switch').append(b);
   }
   let tip='输入时自动保存草稿。点「完成并同步」后，所有修改会一起提交到 GitHub 并更新作品集。';
@@ -248,6 +268,17 @@ function sample(){
       if(id==="film"&&part==="frames")art.append(el("p","",state.doc.films.frames.map((_,i)=>value("frames."+i+".title")).join(" · ")));
     }
     $('expand').lastChild.textContent=isFun(id)?"预览卡带页":id==='about'?'预览个人档案':id==='film'?'预览影视页':id===social?'预览自媒体页':'预览海报页';
+  }else if(isFun(id)){
+    const sheet=el('div','sheet'),article=el('article'),img=thumb(w,true);
+    img.className='hero';sheet.append(img,article);box.append(sheet);
+    for(const path of ['kind','title','subtitle','summary','notice']){
+      if(!value(path))continue;
+      const node=el(path==='title'?'h2':'p',path==='subtitle'?'subtitle':'',value(path));
+      node.dataset.field='field-'+id+'.'+path;
+      article.append(node);
+    }
+    sheet.scrollTop=scroll;
+    $('expand').lastChild.textContent='预览作品页';
   }else{
     const sheet=el('div','sheet'),article=el("article"),img=thumb(w,true);if(id!==social)img.className='hero';
     sheet.append(img,article);box.append(sheet);
@@ -325,7 +356,7 @@ function preview(cover){
   const special=id==='about'||id==='film';
   const hash=special?id:id===social?'social':cover?(isFun(id)?'fun':'vibe'):'project='+encodeURIComponent(id)+(isFun(id)?'&from=fun':'');
   const url=new URL(state.stage);
-  if(!special&&!cover&&part!=='guide')url.searchParams.set('materials','1');
+  if(!special&&!isFun(id)&&!cover&&part!=='guide')url.searchParams.set('materials','1');
   if(!special&&cover&&!isFun(id)&&id!==social)url.searchParams.set('focus',id);
   url.hash=hash;
   const tab=window.open('about:blank','_blank');

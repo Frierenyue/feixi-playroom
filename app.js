@@ -1,3 +1,4 @@
+import {openFunDetail} from './fun-detail.js?v=fun1';
 import {connectChick} from './chick.js';
 import {handLabel} from './hand-label.js?v=notes-b3';
 import {openArcade} from './arcade.js?v=textstudio1';
@@ -141,7 +142,7 @@ function route(){
   if(project){
     if(inArcade)state.lastGame=project.id;
     else if(isProject)state.lastProject=project.id;
-    unmount=mountDetail(project,inArcade?fun:(isProject?coding:all),inArcade?'fun':'vibe');
+    unmount=inArcade?openFunDetail(main,project,fun,play):mountDetail(project,isProject?coding:all,'vibe');
   }else if(hash==='about')unmount=openArchive(main,origin);
   else if(hash==='vibe')unmount=openPosters(main,coding,state,play,previous.startsWith('project='));
   else if(hash==='fun')unmount=openArcade(main,origin,fun,state,play,previous.startsWith('project='));
