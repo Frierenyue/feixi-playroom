@@ -9,7 +9,6 @@
 .home .home-kicker{transition:opacity .3s}
 .home .player:hover .chick{scale:1.1;transform-origin:50% 100%}
 .topbar .works-button{display:block}
-.home .tap-tip{display:none}
 .portals{position:absolute;top:var(--line);left:50%;width:0;height:0;z-index:7;overflow:visible;perspective:1450px;pointer-events:none}
 .home.opened .portals{z-index:9}
 .portal{position:absolute;display:block;width:var(--card);height:calc(var(--card)*1.35);bottom:0;left:calc(var(--card)*-.5);padding:0;transform-origin:50% 100%;color:#181818;opacity:0;visibility:hidden;pointer-events:none;will-change:transform;outline:none;transform:translate(0,60%) rotate(0deg) scale(.12);transition:transform .42s cubic-bezier(.55,.03,.57,.97),opacity .15s .13s,visibility 0s .42s;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
@@ -74,7 +73,7 @@
 .home .player-base{bottom:var(--floor);will-change:left;z-index:14}
 .home .game-caption{font-size:24px;bottom:calc(var(--floor) + 75px)}
 .home .game-caption,.home .player-base{transition-property:opacity,translate}
-.home .home-footer{pointer-events:none}
+.home .home-footer{pointer-events:none;justify-content:flex-end}
 .home .home-footer button{pointer-events:auto}
 .home.opened .portals:has(.portal:is(:focus-visible,:hover)) .portal:not(:is(:focus-visible,:hover)) .portal-art{filter:drop-shadow(1px 3px 2px #37251626) drop-shadow(1px 11px 11px #2519031a)}
 /* Personal file */
@@ -105,7 +104,6 @@
  .portal-film .portal-title{margin-left:-5%}
 }
 @media(hover:none){
- .home .tap-tip{display:inline}.home .mouse-tip{display:none}
  .home{--card:min(17.7vw,19.5svh);--line:47%}
  .portal-title,.portal:is(:hover,:focus-visible) .portal-title{opacity:1;bottom:calc(100% + 5px);transform:translateX(-50%) rotate(calc(-1*var(--r)));margin-left:0}
  .portal-title{font-size:clamp(10.5px,min(2.98vw,2.6svh),16px)}
@@ -128,8 +126,6 @@
  .file-text h2{font-size:40px}
 }
 @media(max-width:475px){
- .home .instructions{font-size:10px;max-width:49vw}
-
  .topbar{padding-inline:12px}
  .topbar .brand{font-size:10px;gap:4px}
  .topbar .brand-sub{font-size:7px}

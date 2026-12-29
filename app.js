@@ -42,7 +42,7 @@ function home(opened){
     <button class="cube-button" aria-label="展开作品"><span class="cube-stack"><img class="cube-empty" src="./assets/mystery-cube.png" alt="" fetchpriority="high" draggable="false"><img class="cube-filled" src="./assets/cube-filled.webp" alt="" fetchpriority="high" draggable="false"></span></button>
     <div class="game-caption">Wow <em>?</em></div>
     <div class="player-base"><img class="ground" src="./assets/grass-platform.webp" alt="" draggable="false"><button class="player" aria-label="让小鸡跳起来"><i class="chick" aria-hidden="true"></i></button></div>
-    <footer class="home-footer"><p class="instructions"><span class="after-open"><strong class="mouse-tip">悬停看分类，点击打开。</strong><strong class="tap-tip">点选一件物品。</strong><br>再点小鸡收起作品。</span></p>
+    <footer class="home-footer">
       <button class="portfolio-stamp guestbook-entry" aria-label="打开留言站"><small>LEAVE A LITTLE HELLO</small><b>留言站 <span aria-hidden="true">↗</span></b></button></footer>
     </section>`;
   const scene=main.firstElementChild,player=scene.querySelector('.player'),box=scene.querySelector('.cube-button');
