@@ -29,16 +29,33 @@
 .portal-vibe .portal-art{aspect-ratio:.82;width:105%;left:-2.5%}
 .code-file{position:absolute;inset:0;text-align:left;font-family:Arial,Helvetica,sans-serif}
 .code-base,.code-face,.sample-paper{position:absolute;box-sizing:border-box;border-radius:5cqw}
-.code-base{inset:16% 0 0;background:linear-gradient(125deg,#afff18,#85c513);border:1px solid #91cf1d}
-.code-base:before{content:"";position:absolute;left:-1px;top:-8%;width:53%;height:18%;border-radius:3cqw 6cqw 0 0;background:#acfc27;transform:skew(12deg);transform-origin:0 100%}
-.sample-paper{width:81%;height:85%;padding:1.9%;background:#fff;box-shadow:0 2px 4px #18180055;overflow:hidden}
-.sample-paper img{display:block;width:100%;height:100%;object-fit:cover;border-radius:3.2cqw}
-.paper-a{left:11%;top:4%;rotate:6deg}
-.paper-b{left:5%;top:10%;rotate:-3deg}
-.code-face{inset:23% 0 0;padding:11% 7% 9%;background:linear-gradient(155deg,#d6ff77,#bafb35 36%,#adf52c 87%,#c5ff45);border:1px solid #b7ec4c;box-shadow:inset 0 1px 2px #f5ffce,0 -1px 3px #2635011c;transform-origin:bottom;transition:transform .3s}
-.code-face:before{content:'';position:absolute;left:-1px;top:-8%;width:47%;height:15%;border-radius:4cqw 4cqw 0 0;transform:skew(18deg);transform-origin:0 100%;background:linear-gradient(#dbff86,#cdfd69);box-shadow:inset 0 1px 0 #f0ffb9}
+/* The tab belongs to the back cover. Leave a clear lip beneath the blue insert. */
+.code-base{inset:15% 1.5% 6%;border-radius:7cqw;background:linear-gradient(#29b9e9 12%,#139dd9 68%,#38c9f3)}
+.code-base:before{content:"";position:absolute;left:0;top:-13%;width:46%;height:24%;border-radius:8cqw 7cqw 0 0;background:linear-gradient(#40c5f6,#29b9e9 65%);transform:skew(14deg);transform-origin:0 100%}
+.sample-paper{height:43%;padding:1.8%;background:#fff;box-shadow:0 1.4cqw 3cqw #0c3f6f4a;overflow:hidden;transition:transform .36s ease}
+.sample-paper img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%;border-radius:3.2cqw}
+.paper-a{left:26%;width:65%;top:4%;rotate:6deg}
+.paper-b{left:7%;width:63%;top:9%;rotate:-5deg}
+/* Diffuse the actual artwork through the pocket, keeping the printed type sharp. */
+.code-face{
+  inset:23% 0 0;padding:11% 7% 9%;border-radius:9cqw;color:#092337;
+  background:
+    linear-gradient(90deg,#e7faff66,transparent 15% 84%,#baefff57),
+    linear-gradient(180deg,#67d7fc47,#65d7fa75 18%,#2fc9f6ed 46%,#13b9eef5 80%,#92e1fbc4 97%,#c2f2ffc9);
+  -webkit-backdrop-filter:blur(3.5cqw) saturate(130%);
+  backdrop-filter:blur(3.5cqw) saturate(130%);
+  box-shadow:inset 0 0 0 .48cqw #eeffff66,inset 0 .8cqw 1.9cqw #edffff50,inset 0 -4cqw 6cqw #ccf6ff4f,0 -.7cqw 2.5cqw #0449761a;
+  transform-origin:bottom;transition:transform .3s
+}
+.code-face:before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:.1;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.88' numOctaves='3' stitchTiles='stitch' type='fractalNoise'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='white' filter='url(%23n)' d='M0 0h128v128H0z'/%3E%3C/svg%3E")
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .code-face{background-color:#53cbf4;background-image:radial-gradient(ellipse at 33% 0,#ac96d3,transparent 45%),linear-gradient(#7aceed,#28bdf1 79%,#bbf0ff)}
+}
 .code-face b{display:block;font:1000 20cqw/.89 'Arial Black','Helvetica Neue',sans-serif;letter-spacing:-1.55cqw;scale:.97 1.1;transform-origin:left top}
-.code-face small{display:block;letter-spacing:.08em;font:700 5.2cqw/1.3 var(--type-display);margin-bottom:6%}
+.code-face small{position:relative;display:block;letter-spacing:.08em;font:700 5.2cqw/1.3 var(--type-display);margin-bottom:6%}
 .code-face i{position:absolute;right:9%;top:6%;font:900 17cqw/1 sans-serif}
 .code-bar{position:absolute;bottom:9%;left:8%;height:10%;width:37%;background:repeating-linear-gradient(90deg,#181818 0 1cqw,transparent 1cqw 2cqw,#181818 2cqw 2.5cqw,transparent 2.5cqw 3.5cqw,#181818 3.5cqw 5cqw,transparent 5cqw 6cqw)}
 .cursor-art{position:absolute;bottom:-7%;right:10%;width:32%;transform:rotate(-9deg);filter:drop-shadow(2px 3px 0 #23300733)}
@@ -76,7 +93,11 @@
 }
 .portals:has(.portal:hover) .portal:focus-visible:not(:hover) .portal-title{opacity:0}
 .portal:hover .pocket-arcade i{background-position:0 0}
-.portal-vibe:hover .code-face{transform:perspective(300px) rotateX(-9deg)}
+.portal-vibe:is(:hover,:focus-visible) .code-face{transform:perspective(300px) rotateX(-9deg)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .portal-vibe:is(:hover,:focus-visible) .paper-a{transform:translate(4%,-8%) rotate(4deg)}
+ .portal-vibe:is(:hover,:focus-visible) .paper-b{transform:translate(-4%,-9%) rotate(-4deg)}
+}
 .home .player{touch-action:none;cursor:pointer;-webkit-user-select:none;user-select:none}
 .home .player.jump .chick{animation:none;scale:1;will-change:transform}
 .home .player-base{bottom:var(--floor);will-change:left;z-index:14}
