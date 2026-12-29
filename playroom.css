@@ -29,22 +29,22 @@
 .portal-vibe .portal-art{aspect-ratio:.82;width:105%;left:-2.5%}
 .code-file{position:absolute;inset:0;text-align:left;font-family:Arial,Helvetica,sans-serif}
 .code-base,.code-face,.sample-paper{position:absolute;box-sizing:border-box;border-radius:5cqw}
-/* The tab belongs to the back cover. Leave a clear lip beneath the blue insert. */
-.code-base{inset:15% 1.5% 6%;border-radius:7cqw;background:linear-gradient(#29b9e9 12%,#139dd9 68%,#38c9f3)}
-.code-base:before{content:"";position:absolute;left:0;top:-13%;width:46%;height:24%;border-radius:8cqw 7cqw 0 0;background:linear-gradient(#40c5f6,#29b9e9 65%);transform:skew(14deg);transform-origin:0 100%}
-.sample-paper{height:43%;padding:1.8%;background:#fff;box-shadow:0 1.4cqw 3cqw #0c3f6f4a;overflow:hidden;transition:transform .36s ease}
+/* The tab belongs to the back cover. Leave a clear lip beneath the insert. */
+.code-base{inset:15% 1.5% 6%;border-radius:7cqw;background:linear-gradient(#acfc27 12%,#91cf1d 68%,#afff18)}
+.code-base:before{content:"";position:absolute;left:0;top:-13%;width:46%;height:24%;border-radius:8cqw 7cqw 0 0;background:linear-gradient(#c5ff45,#acfc27 65%);transform:skew(14deg);transform-origin:0 100%}
+.sample-paper{height:43%;padding:1.8%;background:#fff;box-shadow:0 1.4cqw 3cqw #3845164a;overflow:hidden;transition:transform .36s ease}
 .sample-paper img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%;border-radius:3.2cqw}
 .paper-a{left:26%;width:65%;top:4%;rotate:6deg}
 .paper-b{left:7%;width:63%;top:9%;rotate:-5deg}
 /* Diffuse the actual artwork through the pocket, keeping the printed type sharp. */
 .code-face{
-  inset:23% 0 0;padding:11% 7% 9%;border-radius:9cqw;color:#092337;
+  inset:23% 0 0;padding:11% 7% 9%;border-radius:9cqw;color:#181818;
   background:
-    linear-gradient(90deg,#e7faff66,transparent 15% 84%,#baefff57),
-    linear-gradient(180deg,#67d7fc47,#65d7fa75 18%,#2fc9f6ed 46%,#13b9eef5 80%,#92e1fbc4 97%,#c2f2ffc9);
+    linear-gradient(90deg,#f5ffce66,transparent 15% 84%,#e0ff9457),
+    linear-gradient(180deg,#f4ffcb47,#dbff8675 18%,#bafb35ed 46%,#adf52cf5 80%,#d6ff77c4 97%,#eaffb2c9);
   -webkit-backdrop-filter:blur(3.5cqw) saturate(130%);
   backdrop-filter:blur(3.5cqw) saturate(130%);
-  box-shadow:inset 0 0 0 .48cqw #eeffff66,inset 0 .8cqw 1.9cqw #edffff50,inset 0 -4cqw 6cqw #ccf6ff4f,0 -.7cqw 2.5cqw #0449761a;
+  box-shadow:inset 0 0 0 .48cqw #fbffed66,inset 0 .8cqw 1.9cqw #f7ffea50,inset 0 -4cqw 6cqw #edffb74f,0 -.7cqw 2.5cqw #354b041a;
   transform-origin:bottom;transition:transform .3s
 }
 .code-face:before{
@@ -52,7 +52,7 @@
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.88' numOctaves='3' stitchTiles='stitch' type='fractalNoise'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='white' filter='url(%23n)' d='M0 0h128v128H0z'/%3E%3C/svg%3E")
 }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .code-face{background-color:#53cbf4;background-image:radial-gradient(ellipse at 33% 0,#ac96d3,transparent 45%),linear-gradient(#7aceed,#28bdf1 79%,#bbf0ff)}
+  .code-face{background-color:#bafb35;background-image:radial-gradient(ellipse at 33% 0,#dbaacc,transparent 45%),linear-gradient(#d6ff77,#adf52c 79%,#eaffb2)}
 }
 .code-face b{display:block;font:1000 20cqw/.89 'Arial Black','Helvetica Neue',sans-serif;letter-spacing:-1.55cqw;scale:.97 1.1;transform-origin:left top}
 .code-face small{position:relative;display:block;letter-spacing:.08em;font:700 5.2cqw/1.3 var(--type-display);margin-bottom:6%}
